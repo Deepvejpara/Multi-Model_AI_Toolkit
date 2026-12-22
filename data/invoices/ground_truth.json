@@ -1,0 +1,170 @@
+[
+  {
+    "file": "invoice_01_techspark.png",
+    "source_type": "custom_fake",
+    "vendor": "TechSpark Cloud Solutions",
+    "invoice_number": "INV-2026-101",
+    "date": "2026-12-02",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "GPU Compute Hours (A100)",
+        "quantity": 10,
+        "unit_price": 2.5,
+        "line_total": 25.0
+      },
+      {
+        "description": "Object Storage (500 GB)",
+        "quantity": 2,
+        "unit_price": 12.0,
+        "line_total": 24.0
+      },
+      {
+        "description": "API Gateway Bandwidth",
+        "quantity": 5,
+        "unit_price": 3.2,
+        "line_total": 16.0
+      }
+    ],
+    "subtotal": 65.0,
+    "tax": 6.5,
+    "total": 71.5,
+    "intentional_math_error": false
+  },
+  {
+    "file": "invoice_02_sabarmati_cafe.png",
+    "source_type": "custom_fake",
+    "vendor": "Sabarmati Roasters Cafe",
+    "invoice_number": "SRC-8842",
+    "date": "2026-12-05",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Cold Brew Coffee",
+        "quantity": 3,
+        "unit_price": 180.0,
+        "line_total": 540.0
+      },
+      {
+        "description": "Paneer Panini Sandwich",
+        "quantity": 2,
+        "unit_price": 220.0,
+        "line_total": 440.0
+      }
+    ],
+    "subtotal": 980.0,
+    "tax": 49.0,
+    "total": 1029.0,
+    "intentional_math_error": false
+  },
+  {
+    "file": "invoice_03_pixelcraft_design.png",
+    "source_type": "custom_fake",
+    "vendor": "PixelCraft Studio LLP",
+    "invoice_number": "PCS-2026-049",
+    "date": "2026-12-09",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "UI Wireframe Package",
+        "quantity": 1,
+        "unit_price": 450.0,
+        "line_total": 450.0
+      },
+      {
+        "description": "Brand Icon Set (24 icons)",
+        "quantity": 2,
+        "unit_price": 75.0,
+        "line_total": 150.0
+      }
+    ],
+    "subtotal": 600.0,
+    "tax": 54.0,
+    "total": 654.0,
+    "intentional_math_error": false
+  },
+  {
+    "file": "invoice_04_template_acme.png",
+    "source_type": "sample_template",
+    "vendor": "Acme Office Supplies Ltd",
+    "invoice_number": "ACME-90012",
+    "date": "2026-11-28",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Ergonomic Desk Lamp",
+        "quantity": 2,
+        "unit_price": 45.5,
+        "line_total": 91.0
+      },
+      {
+        "description": "A4 Printer Paper Ream",
+        "quantity": 5,
+        "unit_price": 6.4,
+        "line_total": 32.0
+      },
+      {
+        "description": "Whiteboard Marker Pack",
+        "quantity": 4,
+        "unit_price": 4.25,
+        "line_total": 17.0
+      }
+    ],
+    "subtotal": 140.0,
+    "tax": 11.2,
+    "total": 151.2,
+    "intentional_math_error": false
+  },
+  {
+    "file": "invoice_05_template_eurotech.png",
+    "source_type": "sample_template",
+    "vendor": "EuroTech Hardware GmbH",
+    "invoice_number": "ETH-2026-773",
+    "date": "2026-12-11",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "USB-C Docking Station",
+        "quantity": 2,
+        "unit_price": 89.0,
+        "line_total": 178.0
+      },
+      {
+        "description": "Mechanical Keyboard",
+        "quantity": 1,
+        "unit_price": 112.0,
+        "line_total": 112.0
+      }
+    ],
+    "subtotal": 290.0,
+    "tax": 55.1,
+    "total": 345.1,
+    "intentional_math_error": false
+  },
+  {
+    "file": "invoice_06_template_discrepancy.png",
+    "source_type": "sample_template",
+    "vendor": "QuickShip Logistics Pvt Ltd",
+    "invoice_number": "QSL-5519",
+    "date": "2026-12-14",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Express Air Parcel (2kg)",
+        "quantity": 2,
+        "unit_price": 350.0,
+        "line_total": 700.0
+      },
+      {
+        "description": "Packaging & Insurance",
+        "quantity": 1,
+        "unit_price": 150.0,
+        "line_total": 150.0
+      }
+    ],
+    "subtotal": 850.0,
+    "tax": 153.0,
+    "total": 1020.0,
+    "intentional_math_error": true
+  }
+]

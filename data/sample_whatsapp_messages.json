@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "lang": "Hinglish",
+    "sender_type": "Classmate",
+    "message": "Bhai kal ka data science presentation ready hai kya? Sir bohot strict hai yaar, mujhe tension ho rahi hai!"
+  },
+  {
+    "id": 2,
+    "lang": "English",
+    "sender_type": "Manager",
+    "message": "Great job on the Q4 dashboard! Can we push the deployment to Thursday morning instead of Friday?"
+  },
+  {
+    "id": 3,
+    "lang": "Hindi",
+    "sender_type": "Close Friend",
+    "message": "यार आज शाम को चाय पीने चलते हैं? बहुत दिन हो गए मिले हुए।"
+  },
+  {
+    "id": 4,
+    "lang": "Gujarati",
+    "sender_type": "Family",
+    "message": "સાંજે ઘરે જમવા આવવાનો છે ને? મમ્મીએ ઊંધિયું બનાવ્યું છે!"
+  },
+  {
+    "id": 5,
+    "lang": "Hinglish",
+    "sender_type": "Client",
+    "message": "Invoice abhi tak nahi mila sir, accounts team wait kar rahi hai. Please bhej dijiye aaj."
+  },
+  {
+    "id": 6,
+    "lang": "English",
+    "sender_type": "Friend",
+    "message": "Ugh, my laptop crashed right before saving my notebook. Worst day ever."
+  },
+  {
+    "id": 7,
+    "lang": "Hinglish",
+    "sender_type": "Colleague",
+    "message": "Code review done! Bas 2 chhote bugs the, baaki sab mast clean likha hai."
+  },
+  {
+    "id": 8,
+    "lang": "English",
+    "sender_type": "Client",
+    "message": "The prototype looks promising, though the latency on mobile feels slightly sluggish."
+  },
+  {
+    "id": 9,
+    "lang": "Gujarati",
+    "sender_type": "Friend",
+    "message": "કાલે સવારે 7 વાગ્યે રિવરફ્રન્ટ પર સાયકલિંગ કરવા જઈએ?"
+  },
+  {
+    "id": 10,
+    "lang": "Hinglish",
+    "sender_type": "Classmate",
+    "message": "Notes share kar de bhai, mera kal ka lecture miss ho gaya tha."
+  }
+]
