@@ -358,6 +358,3 @@ Contributions, suggestions, and feedback are welcome.
 
 ---
 
-\<p align="center">
-&#x20; Built with ❤️ using Python, Streamlit & Generative AI.
-\</p>
