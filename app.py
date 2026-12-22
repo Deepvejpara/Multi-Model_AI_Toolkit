@@ -40,7 +40,7 @@ st.set_page_config(
 
 MODEL_OPTIONS: Dict[str, List[str]] = {
     "gemini": ["gemini-3.8-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash"],
-    "groq": ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "openai/gpt-oss-120b"],
+    "groq": ["openai/gpt-oss-20b", "openai/gpt-oss-120b"],
     "openai": ["gpt-4o-mini", "gpt-6-luna", "gpt-6.1-terra"],
 }
 
