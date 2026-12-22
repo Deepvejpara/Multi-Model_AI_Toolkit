@@ -1,0 +1,29 @@
+# Environment & Secrets (NEVER commit .env)
+.env
+.env.local
+*.key
+*.pem
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated runtime artifacts (keep structure)
+outputs/*.png
+outputs/*.html
+outputs/story_checkpoint.json
