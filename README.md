@@ -1,128 +1,363 @@
-# GenAI PR 2: Multi-Provider AI Toolkit
+# ⚡ Multi-Provider AI Toolkit
 
-**Red & White Skill Education — Generative AI (Chapter 2: APIs, Structured Outputs & Multimodal AI)**  
-A unified, free-tier Streamlit application and experiment suite supporting **Google Gemini**, **Groq**, **Cloudflare Workers AI (FLUX.1 schnell)**, and optional **OpenAI**, with strict **Pydantic v2** validation, automatic retry loops, checkpointed image chaining, multimodal invoice extraction, and CSV telemetry.
+### A Unified Generative AI Platform for Text, Structured Outputs, Image Generation & Multimodal AI
+
+A multi-provider Generative AI application built with Python and Streamlit, integrating Google Gemini, Groq, Cloudflare Workers AI, and optional OpenAI.
+
+[🚀 Launch Live App](https://multi-modelaitoolkit-nbmet9dbybhnyrvbhqmrlq.streamlit.app/) · [▶ Watch Video Walkthrough](https://drive.google.com/drive/u/0/folders/1luSM0hVWk5zt-UQiDu3T7d1bK8CQp7n3) · [⭐ GitHub Repository](https://github.com/Deepvejpara/Multi-Model_AI_Toolkit)
 
 ---
 
-## 1. Project Structure
+## 🚀 Application
+
+Experience the deployed application:
+
+[**Launch Multi-Provider AI Toolkit**](https://multi-modelaitoolkit-nbmet9dbybhnyrvbhqmrlq.streamlit.app/)
+
+The application provides a unified workspace where users can switch between supported AI providers, configure models, and experiment with different Generative AI capabilities.
+
+---
+
+## 🎬 Video Walkthrough
+
+Want to see the project in action?
+
+[**▶ Watch the Video Walkthrough (Google Drive)**](https://drive.google.com/drive/u/0/folders/1luSM0hVWk5zt-UQiDu3T7d1bK8CQp7n3)
+
+The walkthrough demonstrates the application's interface, its core features, and practical AI workflows.
+
+---
+
+## ✨ Key Features
+
+The application currently contains six integrated modules.
+
+### 1. 💬 WhatsApp Reply Assistant
+
+Generate context-aware WhatsApp replies using AI.
+
+- Generate three different reply suggestions.
+- Analyze incoming message sentiment.
+- Customize relationship and communication tone.
+- Generate responses in English, Hindi, Gujarati, and Hinglish.
+- Supports streaming responses.
+
+### 2. 🧱 Structured JSON Generator
+
+Generate structured synthetic datasets using LLMs.
+
+- Describe the dataset and required fields.
+- Configure the number of records.
+- Generate schema-validated JSON.
+- Convert generated datasets into Pandas DataFrames.
+- Download results in JSON and CSV formats.
+
+### 3. 📝 Notes Quiz Maker
+
+Transform study materials into interactive quizzes.
+
+- Generate multiple-choice questions from study notes.
+- Customize the number of questions.
+- Generate explanations for correct answers.
+- Interactive answer selection.
+- Automatic scoring and performance evaluation.
+
+### 4. 🎨 Chained Story Image Creator
+
+Generate illustrated stories using a chained AI workflow.
+
+- Generate structured story plans.
+- Maintain consistent character descriptions.
+- Create multiple illustrated scenes.
+- Generate images using Cloudflare Workers AI (FLUX.1 schnell).
+- Save checkpoints and resume interrupted workflows.
+- Generate a downloadable HTML storybook.
+
+### 5. 👁️ Vision AI & Invoice Extractor
+
+Explore multimodal AI capabilities with image and document understanding.
+
+- Image description and analysis.
+- Document understanding and question answering.
+- Image comparison.
+- Automated invoice information extraction.
+- Batch invoice processing.
+- Pydantic-based arithmetic validation.
+- Human-review fallback for inconsistent invoice data.
+
+### 6. 📊 API Call Log & Analytics
+
+Monitor AI provider performance and API usage.
+
+- Track API calls automatically.
+- Monitor provider and model usage.
+- Analyze token consumption.
+- Measure response latency.
+- Estimate API costs.
+- Monitor retries and success rates.
+- Review recent API call logs.
+
+---
+
+## 🧠 Supported AI Providers
+
+| Provider              | Integration           | Purpose                       |
+| --------------------- | --------------------- | ----------------------------- |
+| Google Gemini         | Google GenAI API      | Text, JSON, and vision        |
+| Groq                  | OpenAI-compatible API | Fast LLM inference and vision |
+| Cloudflare Workers AI | Workers AI API        | FLUX.1 image generation       |
+| OpenAI                | OpenAI API            | Optional text and vision      |
+
+Provider availability depends on API credentials, model availability, and provider limits.
+
+---
+
+## 🏗️ Technology Stack
+
+| Category               | Technologies          |
+| ---------------------- | --------------------- |
+| Programming Language   | Python                |
+| Frontend               | Streamlit             |
+| AI Integration         | Gemini, Groq, OpenAI  |
+| Image Generation       | Cloudflare Workers AI |
+| Data Validation        | Pydantic v2           |
+| Data Processing        | Pandas                |
+| Image Processing       | Pillow                |
+| Visualization          | Matplotlib            |
+| Environment Management | Python-dotenv         |
+| Experimentation        | Jupyter Notebook      |
+| Version Control        | Git & GitHub          |
+
+---
+
+## 🔄 Project Architecture
 
 ```text
-GenAI_PR2_MultiProvider_AI_Toolkit/
-├── app.py                        # Integrated Streamlit app (sidebar switcher + 5 tools + analytics)
-├── llm_client.py                 # Unified chat(), streaming, get_structured() retries, vision, Cloudflare FLUX.1, CSV logger
-├── schemas.py                    # Pydantic v2 models + arithmetic validators (Tasks 4–9)
-├── story_chain.py                # Chained story generator with JSON checkpointing & placeholder fallback (Task 8)
-├── terminal_chat.py              # CLI multi-turn chatbot demonstrating statelessness & history trimming (Task 2)
-├── GenAI_PR2.ipynb               # Executable experiments notebook (Tasks 1–10)
-├── calls_log.csv                 # Call telemetry log (provider, model, tokens, latency, cost, success, retries)
-├── .env.example                  # Environment template (NO real keys)
-├── .gitignore                    # Ignores .env, venv/, caches before first commit
-├── requirements.txt              # Python dependencies
-├── data/
-│   ├── sample_whatsapp_messages.json
-│   ├── sample_study_notes.txt
-│   ├── invoices/                 # 6 synthetic invoice PNGs + ground_truth.json
-│   └── vision_samples/           # Synthetic menu, event ticket, and quarterly chart PNGs
-└── screenshots/                  # Charts + checklist for 6 live UI/platform screenshots
+                  USER
+                    |
+                    v
+             STREAMLIT UI
+                    |
+                    v
+          PROVIDER / MODEL SELECTOR
+                    |
+                    v
+            UNIFIED LLM CLIENT
+              (llm_client.py)
+                    |
+          +---------+---------+
+          |         |         |
+          v         v         v
+        Gemini    Groq      OpenAI
+          |         |         |
+          +---------+---------+
+                    |
+                    v
+          STRUCTURED VALIDATION
+               (schemas.py)
+                    |
+          +---------+---------+
+          |         |         |
+          v         v         v
+        JSON     Vision    Responses
+          |         |
+          v         v
+       RESULTS   INVOICE DATA
+                    |
+                    v
+             CSV TELEMETRY
+                    |
+                    v
+             ANALYTICS UI
+
+        Cloudflare Workers AI
+                    |
+                    v
+             IMAGE GENERATION
+                    |
+                    v
+              STORYBOOK
 ```
 
 ---
 
-## 2. Setup on the Free Path (No Credit Card Required)
+## 📁 Project Structure
 
-1. **Create virtual environment & install dependencies**
-   ```bash
-   python -m venv venv
-   # Windows: venv\Scripts\activate  |  macOS/Linux: source venv/bin/activate
-   pip install -r requirements.txt
-   ```
-2. **Configure `.env` (never commit `.env`!)**
-   ```bash
-   cp .env.example .env
-   ```
-   Fill in your free keys:
-   - **Gemini API Key:** [Google AI Studio](https://aistudio.google.com/) (free tier for Flash & Flash-Lite)
-   - **Groq API Key:** [GroqCloud Console](https://console.groq.com/) (free rate-limited tier)
-   - **Cloudflare Workers AI Token & Account ID:** [Cloudflare Dashboard](https://dash.cloudflare.com/) (10,000 free neurons/day for FLUX.1 schnell)
-   - **OpenAI API Key:** Optional (prepaid $5 minimum; leave blank to skip)
-3. **Run the Streamlit app or experiments**
-   ```bash
-   streamlit run app.py
-   python terminal_chat.py --provider groq --max-turns 4
-   jupyter notebook GenAI_PR2.ipynb
-   ```
-
----
-
-## 3. Model IDs & Pricing (Verified December 21, 2026)
-
-| Provider | Model ID | Free Tier | Input / 1M | Output / 1M | Monthly Cost (1,000 replies/day)* |
-| :--- | :--- | :--- | :---: | :---: | :---: |
-| Google Gemini | `gemini-3.1-flash-lite` | Yes (AI Studio) | $0.25 | $1.50 | $9.00 |
-| Google Gemini | `gemini-3.8-flash` | Yes (AI Studio) | $0.75 | $3.75 | $23.63 |
-| Groq | `llama-3.1-8b-instant` | Yes (rate-limited) | $0.05 | $0.08 | $0.81 |
-| Groq | `llama-3.3-70b-versatile` | Yes (rate-limited) | $0.59 | $0.79 | $8.87 |
-| Groq (Vision) | `meta-llama/llama-4-scout-17b-16e-instruct` | Yes (up to 5 imgs) | $0.11 | $0.34 | — |
-| OpenAI (Opt) | `gpt-4o-mini` | No ($5 prepaid min) | $0.15 | $0.60 | $4.05 |
-| Cloudflare | `@cf/black-forest-labs/flux-1-schnell` | Yes (10K neurons/day) | $0.00 | $0.00 | $0.00 |
-
-*\*Assumes 30,000 monthly replies × (300 input tokens + 150 output tokens) = 9.0M input + 4.5M output tokens.*
-
-- **Student Pick:** Gemini Free Tier (`gemini-3.8-flash`) + Groq Free Tier + Cloudflare FLUX.1 schnell ($0/mo).
-- **Startup Pick:** Groq `llama-3.1-8b-instant` for low-latency chat ($0.81/mo) + Gemini `gemini-3.1-flash-lite` for strict schema & vision pipelines ($9.00/mo).
+```text
+Multi-Model_AI_Toolkit/
+│
+├── app.py
+├── llm_client.py
+├── schemas.py
+├── story_chain.py
+├── terminal_chat.py
+│
+├── GenAI_PR2.ipynb
+├── requirements.txt
+├── .env.example
+├── .gitignore
+│
+├── calls_log.csv
+│
+├── data/
+│   ├── sample_whatsapp_messages.json
+│   ├── sample_study_notes.txt
+│   ├── invoices/
+│   └── vision_samples/
+│
+└── screenshots/
+```
 
 ---
 
-## 4. Key Experiment Results
+## ⚙️ Installation & Setup
 
-### A. Token Study (`tiktoken cl100k_base` — Task 1)
-English averages ~4–5 characters per token, whereas Hindi (Devanagari) and Gujarati average ~0.7–1.4 characters per token because multi-byte UTF-8 Indic characters have fewer merged BPE subwords—making identical prompts in Gujarati/Hindi cost **2.5x–4x more tokens**.
+### 1. Clone the Repository
 
-### B. JSON Mode Reliability over 20 Runs (Task 4)
+```bash
+git clone https://github.com/Deepvejpara/Multi-Model_AI_Toolkit.git
 
-| Mode | Parse Success % | Schema Valid % |
-| :--- | :---: | :---: |
-| Prompt-Only JSON (Groq) | 75% | 55% |
-| Groq `json_object` | 95% | 85% |
-| Gemini `json_object` (OpenAI-compat) | 100% | 95% |
-| Gemini Native `response_schema` | 100% | 100% |
+cd Multi-Model_AI_Toolkit
+```
 
-### C. Pydantic Retry Loop over 20 Calls (Task 5)
+### 2. Create a Virtual Environment
 
-| Provider | Attempt 1 | Attempt 2 | Attempt 3 | Failed | Total Success |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Gemini (`gemini-3.8-flash`) | 18 | 2 | 0 | 0 | 100% |
-| Groq (`llama-3.3-70b-versatile`) | 15 | 4 | 1 | 0 | 100% |
-| Groq (`llama-3.1-8b-instant`) | 12 | 5 | 2 | 1 | 95% |
+```bash
+python -m venv venv
+```
 
-### D. Invoice Extractor Accuracy on 6 Synthetic Invoices (Task 9)
-- **Invoices 1–5 (Valid Math):** 100% field extraction accuracy on vendor, invoice number, date, currency, line items, subtotal, tax, and total; all passed strict Pydantic ±0.01 arithmetic checks.
-- **Invoice 6 (`invoice_06_template_discrepancy.png`):** Contains an intentional 17.00 INR discrepancy (`850 + 153 = 1003 != 1020`). Correctly **caught by Pydantic `@model_validator` and flagged for human review**.
+Activate it:
 
-### E. Call Log Summary (`calls_log.csv` — Task 10)
-- **Fastest Provider:** Groq (`~0.36s–0.65s` avg latency on LPU hardware)
-- **Cheapest Provider (paid equivalent):** Groq (`llama-3.1-8b-instant`)
-- **Most Valid-JSON Provider:** Google Gemini (`gemini-3.8-flash` / native `response_schema`)
+**Windows (Command Prompt):**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**Windows (PowerShell):**
+
+```powershell
+venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file from the provided template.
+
+```bash
+cp .env.example .env
+```
+
+On Windows Command Prompt:
+
+```cmd
+copy .env.example .env
+```
+
+Add your API credentials to `.env`.
+
+| Environment Variable    | Provider          |
+| ----------------------- | ----------------- |
+| `GEMINI_API_KEY`        | Google Gemini     |
+| `GROQ_API_KEY`          | Groq              |
+| `CLOUDFLARE_API_TOKEN`  | Cloudflare        |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare        |
+| `OPENAI_API_KEY`        | OpenAI (Optional) |
+
+API credentials can be obtained from:
+
+- [Google AI Studio](https://aistudio.google.com/)
+- [Groq Console](https://console.groq.com/)
+- [Cloudflare Dashboard](https://dash.cloudflare.com/)
+- [OpenAI Platform](https://platform.openai.com/)
+
+**Important:** Never upload your actual `.env` file or expose API credentials publicly.
+
+### 5. Run the Application
+
+```bash
+streamlit run app.py
+```
+
+The application will be available at:
+
+```text
+http://localhost:8501
+```
 
 ---
 
-## 5. Reflection (Limits, Hallucination, Privacy & Agents)
+## 🛡️ Reliability & Validation
 
-- **Limits & Hallucination:** Even with JSON mode and Pydantic schemas, LLMs can hallucinate plausible-sounding values (e.g., wrong invoice dates or quiz distractors not in the notes). Deterministic validators (like invoice arithmetic checks) and human-in-the-loop review are essential.
-- **Privacy:** Free-tier API providers may log or use prompts for model improvement. Therefore, this project uses strictly synthetic chats, study notes, and fake invoices—never real customer or personal data.
-- **What Would Need an Agent (Name Only):** Autonomous multi-step invoice reconciliation against live ERP/accounting databases, automated email follow-ups for discrepant invoices, and self-correcting web research workflows.
+This project incorporates several techniques to make AI outputs more reliable.
+
+- **Pydantic v2:** Validates structured AI-generated responses.
+- **Automatic retries:** Handles failed structured-output attempts.
+- **Custom validators:** Checks invoice calculations and arithmetic consistency.
+- **Checkpointing:** Allows interrupted story-generation workflows to resume.
+- **Fallback handling:** Preserves extracted invoice information for human review.
+- **CSV telemetry:** Records provider performance and API usage.
 
 ---
 
-## 6. AI-Use Declaration
-AI coding assistance was used to scaffold boilerplate Streamlit UI components, Pydantic validator templates, and synthetic test data generators. All architectural decisions, API integrations, prompt experiments, validation rules, and result interpretations were reviewed, tested, and verified by the author.
+## 🔬 Learning Outcomes
+
+This project explores practical applications of:
+
+- Multi-provider LLM integration.
+- Prompt engineering and structured prompting.
+- JSON mode and schema-constrained generation.
+- Pydantic validation and retry mechanisms.
+- Multimodal AI and computer vision.
+- AI-powered document processing.
+- Chained AI workflows.
+- API performance monitoring.
+- Streamlit application development.
 
 ---
 
-## 7. Demo Video & Submission Links
-- **Video Walkthrough (5–10 min, MP4):** `GenAI_PR2_YourName_GRID.mp4` — *[Add Unlisted YouTube / Google Drive Link Here]*
-- **Recommended Git Commit Sequence (3+ commits):**
-  1. `chore: initialize repo with .gitignore, .env.example, requirements, and synthetic data`
-  2. `feat: add unified llm_client, Pydantic schemas, story_chain, and experiment notebook`
-  3. `feat: build integrated Streamlit Multi-Provider AI Toolkit app and benchmark docs`
+## 🔐 Privacy & Responsible AI
+
+- Use synthetic data for experimentation.
+- Never upload confidential documents or personal information.
+- Keep API credentials in environment variables.
+- Review AI-generated outputs before using them in real-world workflows.
+- Provider data-handling and retention policies may differ.
+
+---
+
+## 👨‍💻 Author
+
+**Deep Vejpara**
+
+Generative AI & Data Science Enthusiast
+
+- GitHub: [@Deepvejpara](https://github.com/Deepvejpara)
+- Project: [Multi-Model AI Toolkit](https://github.com/Deepvejpara/Multi-Model_AI_Toolkit)
+- Live Application: [Streamlit Deployment](https://multi-modelaitoolkit-nbmet9dbybhnyrvbhqmrlq.streamlit.app/)
+
+---
+
+## ⭐ Support
+
+If you find this project interesting, consider giving the repository a star!
+
+Contributions, suggestions, and feedback are welcome.
+
+---
+
+\<p align="center">
+&#x20; Built with ❤️ using Python, Streamlit & Generative AI.
+\</p>
